@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Question 😄</title>
+
+<style>
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#ffe6f0;
+  font-family:Arial;
+}
+.box{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+  width:300px;
+}
+img{
+  width:150px;
+}
+button{
+  padding:10px 20px;
+  margin:10px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+#yes{
+  background:#4CAF50;
+  color:white;
+}
+#no{
+  background:#f44336;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2 id="text">Do you love me? 💖</h2>
+  <img id="img" src="https://i.imgur.com/1X6aFQy.png">
+  <br><br>
+  <button id="yes" onclick="yesClick()">YES</button>
+  <button id="no" onclick="noClick()">NO</button>
+</div>
+
+<script>
+let noCount = 0;
+
+function noClick(){
+  noCount++;
+
+  if(noCount === 1){
+    document.getElementById("text").innerHTML =
+      "😔 Please… ek baar aur sochho";
+    document.getElementById("img").src =
+      "https://i.imgur.com/Z6XKJ8U.png";
+  }
+
+  else if(noCount === 2){
+    document.getElementById("text").innerHTML =
+      "😢💔 PLEASE yaar …";
+    document.getElementById("img").src =
+      "https://i.imgur.com/3WbR9kY.png";
+  }
+
+  else if(noCount === 3){
+    document.getElementById("text").innerHTML =
+      "😤 Mai bhi dekhta hoon kaise naa bolti ho!";
+    document.getElementById("img").src =
+      "https://i.imgur.com/vy5KJ1K.png";
+
+    // Ab NO bhaagega
+    let noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+    noBtn.onmouseover = function(){
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    };
+  }
+}
+
+function yesClick(){
+  document.body.innerHTML = `
+    <div style="text-align:center;">
+      <h1>Yayyy!I LOVE YOU TOO meri jaan 😍💖</h1>
+      <h2> 🥰</h2>
+      <img src="https://i.imgur.com/6oKxKxk.png" width="200">
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
